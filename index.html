@@ -3,38 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- CUSTOMIZE: Portal Page Title -->
-  <title>Alumni Network Portal | Institutional Directory & Community</title>
+  <title>CAT Alumni Association | 芸文観-豊紫会</title>
 
-  <!-- Google Fonts: Inter & Noto Serif for clean, academic/institutional typography -->
+  <!-- Google Fonts: Inter & Noto Serif (EN) + Zen Maru Gothic (Cute rounded JP/Kanji font) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- CUSTOMIZE: Brand Colors & Typography Configuration -->
+  <!-- CUSTOMIZE: Dark Purple Brand Colors & Fonts -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             brand: {
-              900: '#0F2942', // Deep institutional navy (Primary headers, footer, hero)
-              800: '#163A5C', // Secondary navy (Hover states, cards)
-              700: '#1E4E79', // Accent blue
-              50:  '#F0F5FA', // Soft tint background
+              950: '#1E0845', // Deepest dark purple
+              900: '#2E1065', // Primary dark purple (Headers, hero, buttons)
+              800: '#4C1D95', // Secondary purple (Hover states, accents)
+              700: '#5B21B6', // Medium purple (Links, highlights)
+              100: '#EDE9FE', // Light purple border/badge
+              50:  '#F5F3FF', // Soft purple tint background
             },
-            accent: {
-              600: '#B45309', // Warm institutional amber/gold accent
-              500: '#D97706',
-              100: '#FEF3C7',
+            major: {
+              arts: '#ffc7e0',    // Light pink for Arts / 芸術文化
+              tourism: '#6EC7E2', // Light blue for Tourism / 観光
+              student: '#fff497', // Yellow for Enrolled Students / 在学生
             }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             serif: ['Noto Serif', 'Georgia', 'serif'],
+            jp: ['"Zen Maru Gothic"', 'sans-serif'],
           }
         }
       }
@@ -42,17 +44,24 @@
   </script>
 
   <style>
-    /* Subtle institutional grid background pattern for hero */
+    /* Subtle dark purple institutional dot pattern for hero */
     .hero-pattern {
-      background-color: #0F2942;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-color: #2E1065;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
       background-size: 24px 24px;
     }
-    /* Custom scrollbar for clean modal experience */
+
+    /* Apply cute rounded font across the entire site when Japanese mode is active */
+    body.lang-ja,
+    body.lang-ja .font-serif,
+    body.lang-ja .font-sans {
+      font-family: 'Zen Maru Gothic', sans-serif !important;
+    }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::-webkit-scrollbar-track { background: #f5f3ff; }
+    ::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
@@ -60,57 +69,63 @@
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION BAR                                                    -->
   <!-- ===================================================================== -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <header class="bg-white border-b border-purple-100 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
       
-      <!-- Brand / Association Name (CUSTOMIZE HERE) -->
-      <div class="flex items-center space-x-3">
-        <div class="w-9 h-9 rounded bg-brand-900 text-white flex items-center justify-center font-serif font-bold text-lg tracking-tight shadow-sm">
-          <!-- CUSTOMIZE: Initials / Emblem -->
-          CA
+      <!-- Brand / Association Name -->
+      <div class="flex items-center space-x-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-brand-900 text-white flex items-center justify-center font-serif font-bold text-base tracking-tight shadow-sm flex-shrink-0">
+          豊紫
         </div>
-        <div>
-          <span class="font-serif font-bold text-brand-900 text-lg tracking-tight block leading-none">
-            <!-- CUSTOMIZE: Association Name -->
+        <div class="min-w-0">
+          <span data-i18n="brandTitle" class="font-serif font-bold text-brand-900 text-base sm:text-lg tracking-tight block leading-tight truncate">
             CAT Alumni Association
           </span>
-          <span class="text-[11px] uppercase tracking-widest text-slate-500 font-medium">
-            <!-- CUSTOMIZE: Subtitle -->
-            Global Fellows & Alumni Network
+          <span data-i18n="brandSubtitle" class="text-[11px] uppercase tracking-wider text-slate-500 font-medium block truncate">
+            Professional College of Arts and Tourism
           </span>
         </div>
       </div>
 
-      <!-- Navigation Actions (Dynamically toggled via JS based on auth state) -->
-      <div class="flex items-center space-x-3">
+      <!-- Right Controls: Language Switcher + Auth Actions -->
+      <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+        
+        <!-- ONE-PUSH LANGUAGE TOGGLE BUTTON (EN <-> 日本語) -->
+        <button id="lang-toggle-btn" onclick="toggleLanguage()" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold border border-brand-800 bg-brand-50 text-brand-900 hover:bg-brand-900 hover:text-white transition shadow-xs" title="Switch Language / 言語切替">
+          <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="lang-toggle-label">日本語</span>
+        </button>
+
         <!-- Logged-Out Nav CTA -->
         <div id="nav-logged-out" class="hidden">
-          <button onclick="handleGoogleSignIn()" class="inline-flex items-center px-4 py-2 border border-slate-300 rounded-md shadow-sm text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-800 transition">
-            <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24">
+          <button onclick="handleGoogleSignIn()" class="inline-flex items-center px-3.5 py-1.5 border border-slate-300 rounded-md shadow-xs text-xs sm:text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 transition">
+            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
               <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
               <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
               <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
             </svg>
-            Sign in with Google
+            <span data-i18n="signInBtn">Sign in with Google</span>
           </button>
         </div>
 
         <!-- Verified Logged-In Nav Controls -->
-        <div id="nav-verified" class="hidden flex items-center space-x-2 sm:space-x-4">
-          <button onclick="openProfileModal()" class="inline-flex items-center px-3.5 py-1.5 border border-brand-800 text-brand-900 bg-brand-50 hover:bg-brand-100 rounded-md text-sm font-medium transition">
-            <svg class="w-4 h-4 mr-1.5 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div id="nav-verified" class="hidden flex items-center space-x-2 sm:space-x-3">
+          <button onclick="openProfileModal()" class="inline-flex items-center px-3 py-1.5 border border-brand-800 text-brand-900 bg-brand-50 hover:bg-brand-100 rounded-md text-xs sm:text-sm font-semibold transition">
+            <svg class="w-4 h-4 mr-1 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
-            My Profile
+            <span data-i18n="myProfileBtn">My Profile</span>
           </button>
 
-          <div class="hidden md:flex items-center space-x-2 text-xs text-slate-500 border-l border-slate-200 pl-4">
-            <img id="nav-user-avatar" src="" alt="User" class="w-7 h-7 rounded-full object-cover border border-slate-300 bg-slate-100" />
-            <span id="nav-user-email" class="max-w-[160px] truncate font-medium text-slate-700"></span>
+          <div class="hidden lg:flex items-center space-x-2 text-xs text-slate-500 border-l border-slate-200 pl-3">
+            <img id="nav-user-avatar" src="" alt="User" class="w-7 h-7 rounded-full object-cover border border-purple-200 bg-slate-100" />
+            <span id="nav-user-email" class="max-w-[150px] truncate font-medium text-slate-700"></span>
           </div>
 
-          <button onclick="handleSignOut()" class="text-sm text-slate-500 hover:text-red-600 font-medium px-2 py-1 rounded transition">
+          <button onclick="handleSignOut()" data-i18n="signOutBtn" class="text-xs sm:text-sm text-slate-500 hover:text-red-600 font-medium px-2 py-1 rounded transition">
             Sign Out
           </button>
         </div>
@@ -125,98 +140,101 @@
 
     <!-- LOADING STATE SPINNER -->
     <div id="view-loading" class="py-32 flex flex-col items-center justify-center text-center px-4">
-      <div class="w-10 h-10 border-4 border-brand-200 border-t-brand-900 rounded-full animate-spin mb-4"></div>
-      <p class="text-sm font-medium text-slate-600">Verifying credentials & connecting to portal...</p>
+      <div class="w-10 h-10 border-4 border-purple-200 border-t-brand-900 rounded-full animate-spin mb-4"></div>
+      <p data-i18n="loadingText" class="text-sm font-medium text-slate-600">Verifying credentials & connecting to portal...</p>
     </div>
 
     <!-- =================================================================== -->
     <!-- 1. PUBLIC HOME VIEW (Logged-out landing page)                       -->
     <!-- =================================================================== -->
     <section id="view-public" class="hidden">
-      <!-- Institutional Hero Banner -->
+      <!-- Dark Purple Hero Banner -->
       <div class="hero-pattern text-white border-b border-brand-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
-          <div class="max-w-3xl">
-            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-accent-100 border border-white/15 mb-6">
-              <!-- CUSTOMIZE: Hero Badge Text -->
-              Official Alumni & Fellows Portal
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div class="max-w-4xl">
+            <div data-i18n="heroBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/15 text-purple-100 border border-white/20 mb-6">
+              Official Alumni & Enrolled Students Portal
             </div>
-            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-6">
-              <!-- CUSTOMIZE: Hero Main Headline -->
-              Connecting Generations of Leaders, Scholars, and Practitioners Across the Region.
+            <h1 data-i18n="heroHeadline" class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-snug mb-6">
+              Staying in Touch with Alumni and Enrolled Students Even After Graduating from Professional College of Arts and Tourism. Connect, Communicate, Imagine the World We Can Create Together.
             </h1>
-            <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8 font-normal">
-              <!-- CUSTOMIZE: Hero Subheadline -->
-              Access the verified alumni directory, schedule 1-on-1 peer coffee chats, and stay informed on regional symposiums, policy roundtables, and community gatherings.
+            <p data-i18n="heroSubheadline" class="text-base sm:text-lg text-purple-100 leading-relaxed mb-8 font-normal">
+              Access the verified alumni directory, schedule 1-on-1 peer coffee chats, and stay informed on alumni events or calls for projects. Enrolled students can contact any alumni who you are interested in talking to. Vision your future together with your alumni.
             </p>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-              <button onclick="handleGoogleSignIn()" class="inline-flex items-center justify-center px-6 py-3.5 rounded-md shadow-md text-base font-semibold text-brand-900 bg-white hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-brand-900 focus:ring-white transition">
-                <svg class="w-5 h-5 mr-3" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-                </svg>
-                Sign in with Google
-              </button>
-              <span class="text-xs text-slate-300">
-                Restricted to verified alumni & program fellows.
-              </span>
+            
+            <!-- Sign-in Button + Verification Instruction Notice -->
+            <div class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <button onclick="handleGoogleSignIn()" class="inline-flex items-center justify-center px-6 py-3.5 rounded-md shadow-md text-base font-semibold text-brand-900 bg-white hover:bg-purple-50 transition">
+                  <svg class="w-5 h-5 mr-3" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                  </svg>
+                  <span data-i18n="signInBtn">Sign in with Google</span>
+                </button>
+              </div>
+
+              <!-- Pre-Login Verification Notice -->
+              <div class="bg-white/10 border border-white/20 rounded-lg p-4 max-w-2xl backdrop-blur-xs">
+                <p data-i18n="heroVerifyNotice" class="text-xs sm:text-sm text-purple-100 leading-relaxed">
+                  <strong>First-time users:</strong> When signing in with your Google account, please contact <a href="mailto:cat.houshikai@gmail.com" class="underline font-bold text-white hover:text-purple-200">cat.houshikai@gmail.com</a> to inform us of your <strong>birth name</strong> and <strong>graduation year (or expected graduation year)</strong> for verification. Verification will be checked within <strong>1 week</strong>.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Public Institutional Overview -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="border-b border-slate-200 pb-6 mb-10">
-          <h2 class="font-serif text-2xl font-bold text-brand-900">
-            <!-- CUSTOMIZE: Overview Section Title -->
+          <h2 data-i18n="overviewTitle" class="font-serif text-2xl font-bold text-brand-900">
             About the Network
           </h2>
-          <p class="mt-2 text-slate-600 max-w-3xl">
-            <!-- CUSTOMIZE: Overview Description -->
-            Established to foster lifelong intellectual exchange and cross-sector collaboration among program graduates, our portal serves as a trusted, private digital commons.
+          <p data-i18n="overviewDesc" class="mt-2 text-slate-600 max-w-3xl text-sm sm:text-base">
+            A dedicated digital commons bridging graduates and current students of the Professional College of Arts and Tourism across Arts and Tourism fields.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <!-- Pillar 1 -->
-          <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+          <div class="bg-white p-6 rounded-lg border border-purple-100 shadow-xs">
             <div class="w-10 h-10 rounded-md bg-brand-50 text-brand-800 flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
-            <h3 class="font-serif font-bold text-lg text-slate-900 mb-2">Verified Member Directory</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Browse peers across cohorts, cities, and sectors. Filter by graduation year or location to reconnect with classmates and expand your regional network.
+            <h3 data-i18n="pillar1Title" class="font-serif font-bold text-lg text-slate-900 mb-2">Alumni & Student Directory</h3>
+            <p data-i18n="pillar1Desc" class="text-sm text-slate-600 leading-relaxed">
+              Explore profiles by Arts or Tourism major, graduation cohort, internships, extracurriculars, and current career paths.
             </p>
           </div>
 
           <!-- Pillar 2 -->
-          <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+          <div class="bg-white p-6 rounded-lg border border-purple-100 shadow-xs">
             <div class="w-10 h-10 rounded-md bg-brand-50 text-brand-800 flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
-            <h3 class="font-serif font-bold text-lg text-slate-900 mb-2">1-on-1 Coffee Chats</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Opt in to mentorship and peer conversations. Alumni open to coffee chats share direct scheduling links for seamless cross-border dialogue.
+            <h3 data-i18n="pillar2Title" class="font-serif font-bold text-lg text-slate-900 mb-2">1-on-1 Coffee Chats</h3>
+            <p data-i18n="pillar2Desc" class="text-sm text-slate-600 leading-relaxed">
+              Enrolled students and graduates can directly book 1-on-1 career or project chats with alumni open to mentoring.
             </p>
           </div>
 
           <!-- Pillar 3 -->
-          <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+          <div class="bg-white p-6 rounded-lg border border-purple-100 shadow-xs">
             <div class="w-10 h-10 rounded-md bg-brand-50 text-brand-800 flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
               </svg>
             </div>
-            <h3 class="font-serif font-bold text-lg text-slate-900 mb-2">Events & Roundtables</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Discover alumni-hosted panels, local city meetups, and virtual webinars, or publish your own community initiative directly to the board.
+            <h3 data-i18n="pillar3Title" class="font-serif font-bold text-lg text-slate-900 mb-2">Events & Project Open-Calls</h3>
+            <p data-i18n="pillar3Desc" class="text-sm text-slate-600 leading-relaxed">
+              Discover alumni gatherings or recruit fellow graduates and students to collaborate on new creative and regional initiatives.
             </p>
           </div>
         </div>
@@ -227,101 +245,134 @@
     <!-- 2. ACCESS PENDING VERIFICATION GATE (Unapproved logged-in users)    -->
     <!-- =================================================================== -->
     <section id="view-pending" class="hidden py-20 px-4">
-      <div class="max-w-lg mx-auto bg-white rounded-lg border border-slate-200 shadow-sm p-8 text-center">
-        <div class="w-14 h-14 rounded-full bg-amber-50 border border-amber-200 text-accent-600 flex items-center justify-center mx-auto mb-5">
+      <div class="max-w-lg mx-auto bg-white rounded-lg border border-purple-200 shadow-sm p-8 text-center">
+        <div class="w-14 h-14 rounded-full bg-brand-50 border border-purple-200 text-brand-800 flex items-center justify-center mx-auto mb-5">
           <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
         </div>
-        <h2 class="font-serif text-2xl font-bold text-slate-900 mb-2">
+        <h2 data-i18n="pendingTitle" class="font-serif text-2xl font-bold text-brand-900 mb-2">
           Access Pending Verification
         </h2>
         <p class="text-sm text-slate-600 leading-relaxed mb-4">
-          Thank you for signing in as <strong id="pending-user-email" class="text-slate-900"></strong>. To protect member privacy, portal access is restricted to verified alumni email addresses on file with the secretariat.
+          <span data-i18n="pendingSignedInAs">Signed in as:</span> <strong id="pending-user-email" class="text-brand-900"></strong>
         </p>
-        <div class="bg-slate-50 border border-slate-200 rounded-md p-4 text-xs text-slate-600 text-left mb-6 space-y-1.5">
-          <p class="font-semibold text-slate-800">Next Steps:</p>
-          <p>• If you registered using an alternate email address, please sign out and log in with your registered Google account.</p>
-          <!-- CUSTOMIZE: Secretariat Contact Email -->
-          <p>• To request manual verification for your current email, please contact <a href="mailto:alumni-secretariat@example.org" class="text-brand-700 underline font-medium">alumni-secretariat@example.org</a> with your full name and cohort year.</p>
+        <div class="bg-brand-50 border border-purple-200 rounded-md p-4 text-xs sm:text-sm text-slate-700 text-left mb-6 space-y-2 leading-relaxed">
+          <p data-i18n="pendingInstruction1">
+            To protect member privacy, portal access is restricted to verified alumni and enrolled students.
+          </p>
+          <p data-i18n="pendingInstruction2">
+            Please contact <a href="mailto:cat.houshikai@gmail.com" class="text-brand-700 underline font-bold">cat.houshikai@gmail.com</a> to inform us of your <strong>birth name</strong> and <strong>graduation year (or expected graduation year)</strong> for verification. Your verification will be checked within <strong>1 week</strong>.
+          </p>
         </div>
-        <button onclick="handleSignOut()" class="w-full sm:w-auto inline-flex justify-center items-center px-5 py-2.5 border border-slate-300 shadow-sm text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-800 transition">
+        <button onclick="handleSignOut()" data-i18n="signOutBtn" class="w-full sm:w-auto inline-flex justify-center items-center px-5 py-2.5 border border-slate-300 shadow-xs text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50 transition">
           Sign Out
         </button>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. VERIFIED PORTAL VIEW (Member Directory & Events Board)           -->
+    <!-- 3. VERIFIED PORTAL VIEW (Directory, Events & Project Open-Call)     -->
     <!-- =================================================================== -->
     <section id="view-portal" class="hidden">
       <!-- Sub-header & Tab Navigation -->
-      <div class="bg-white border-b border-slate-200">
+      <div class="bg-white border-b border-purple-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-5 gap-4">
             <div>
-              <h1 class="font-serif text-2xl font-bold text-brand-900">Alumni Commons</h1>
-              <p class="text-sm text-slate-500 mt-0.5">Verified member directory and community event board</p>
+              <h1 data-i18n="portalHeading" class="font-serif text-2xl font-bold text-brand-900">Alumni & Student Commons</h1>
+              <p data-i18n="portalSubheading" class="text-sm text-slate-500 mt-0.5">Verified member directory, events, and project open-calls</p>
             </div>
             <!-- Prompt banner if user hasn't created a profile yet -->
-            <div id="complete-profile-banner" class="hidden bg-amber-50 border border-amber-200 rounded-md px-4 py-2.5 flex items-center justify-between gap-4">
-              <span class="text-xs font-medium text-amber-900">You haven't listed yourself in the directory yet.</span>
-              <button onclick="openProfileModal()" class="text-xs font-semibold text-accent-600 hover:text-amber-800 underline whitespace-nowrap">
+            <div id="complete-profile-banner" class="hidden bg-brand-50 border border-purple-200 rounded-md px-4 py-2.5 flex items-center justify-between gap-4">
+              <span data-i18n="completeProfilePrompt" class="text-xs font-medium text-brand-900">You haven't listed yourself in the directory yet.</span>
+              <button onclick="openProfileModal()" data-i18n="createProfileLink" class="text-xs font-bold text-brand-700 hover:text-brand-900 underline whitespace-nowrap">
                 Create Profile &rarr;
               </button>
             </div>
           </div>
 
-          <!-- Portal Tabs -->
-          <nav class="flex space-x-8 -mb-px" aria-label="Tabs">
+          <!-- Portal Tabs (3 Tabs: Member Directory, Event Board, Project Open-Call) -->
+          <nav class="flex space-x-6 sm:space-x-8 -mb-px overflow-x-auto" aria-label="Tabs">
             <button id="tab-btn-directory" onclick="switchPortalTab('directory')" class="border-brand-900 text-brand-900 whitespace-nowrap pb-3.5 px-1 border-b-2 font-semibold text-sm flex items-center gap-2 transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
               </svg>
-              Member Directory
-              <span id="directory-count-badge" class="ml-1 bg-slate-100 text-slate-700 py-0.5 px-2 rounded-full text-xs font-medium">0</span>
+              <span data-i18n="tabDirectory">Member Directory</span>
+              <span id="directory-count-badge" class="ml-1 bg-brand-50 text-brand-900 py-0.5 px-2 rounded-full text-xs font-semibold">0</span>
             </button>
 
             <button id="tab-btn-events" onclick="switchPortalTab('events')" class="border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap pb-3.5 px-1 border-b-2 font-medium text-sm flex items-center gap-2 transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
-              Event Promotion Board
+              <span data-i18n="tabEvents">Event Promotion Board</span>
               <span id="events-count-badge" class="ml-1 bg-slate-100 text-slate-700 py-0.5 px-2 rounded-full text-xs font-medium">0</span>
+            </button>
+
+            <button id="tab-btn-projects" onclick="switchPortalTab('projects')" class="border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap pb-3.5 px-1 border-b-2 font-medium text-sm flex items-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+              </svg>
+              <span data-i18n="tabProjects">Project Open-Call</span>
+              <span id="projects-count-badge" class="ml-1 bg-slate-100 text-slate-700 py-0.5 px-2 rounded-full text-xs font-medium">0</span>
             </button>
           </nav>
         </div>
       </div>
 
-      <!-- TAB 1: MEMBER DIRECTORY -->
+      <!-- ================================================================= -->
+      <!-- TAB 1: MEMBER DIRECTORY                                           -->
+      <!-- ================================================================= -->
       <div id="panel-directory" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Color Legend Bar -->
+        <div class="flex flex-wrap items-center gap-3 mb-4 text-xs font-medium text-slate-700">
+          <span data-i18n="legendLabel" class="text-slate-500 font-semibold">Color Legend:</span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-slate-900 font-semibold" style="background-color: #ffc7e0;">
+            <span data-i18n="majorArts">Arts / 芸術文化</span>
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-slate-900 font-semibold" style="background-color: #6EC7E2;">
+            <span data-i18n="majorTourism">Tourism / 観光</span>
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-slate-900 font-semibold border border-amber-300" style="background-color: #fff497;">
+            <span data-i18n="enrolledBadge">Enrolled Student / 在学生</span>
+          </span>
+        </div>
+
         <!-- Search & Filter Bar -->
-        <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm mb-8">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+        <div class="bg-white p-4 rounded-lg border border-purple-100 shadow-xs mb-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
             <!-- Keyword Search -->
-            <div class="lg:col-span-5 relative">
-              <label for="search-input" class="sr-only">Search alumni</label>
+            <div class="lg:col-span-4 relative">
               <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </div>
-              <input type="text" id="search-input" oninput="filterDirectory()" placeholder="Search by name, organization, role, or bio..." class="block w-full pl-9 pr-3 py-2 border border-slate-300 rounded-md text-sm placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+              <input type="text" id="search-input" oninput="filterDirectory()" data-i18n-placeholder="searchPlaceholder" placeholder="Search name, org, internships, clubs, bio..." class="block w-full pl-9 pr-3 py-2 border border-slate-300 rounded-md text-sm placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+            </div>
+
+            <!-- Major Filter -->
+            <div class="lg:col-span-2">
+              <select id="filter-major" onchange="filterDirectory()" class="block w-full py-2 px-3 border border-slate-300 bg-white rounded-md text-sm text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-800">
+                <option value="" data-i18n="allMajors">All Majors</option>
+                <option value="Arts" data-i18n="majorArts">Arts / 芸術文化</option>
+                <option value="Tourism" data-i18n="majorTourism">Tourism / 観光</option>
+              </select>
             </div>
 
             <!-- Cohort Year Filter -->
-            <div class="lg:col-span-3">
-              <label for="filter-cohort" class="sr-only">Filter by Cohort Year</label>
-              <select id="filter-cohort" onchange="filterDirectory()" class="block w-full py-2 px-3 border border-slate-300 bg-white rounded-md text-sm text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-800 focus:border-brand-800">
-                <option value="">All Cohort Years</option>
+            <div class="lg:col-span-2">
+              <select id="filter-cohort" onchange="filterDirectory()" class="block w-full py-2 px-3 border border-slate-300 bg-white rounded-md text-sm text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-800">
+                <option value="" data-i18n="allCohorts">All Cohorts</option>
               </select>
             </div>
 
             <!-- City Filter -->
             <div class="lg:col-span-2">
-              <label for="filter-city" class="sr-only">Filter by City</label>
-              <select id="filter-city" onchange="filterDirectory()" class="block w-full py-2 px-3 border border-slate-300 bg-white rounded-md text-sm text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-800 focus:border-brand-800">
-                <option value="">All Cities</option>
+              <select id="filter-city" onchange="filterDirectory()" class="block w-full py-2 px-3 border border-slate-300 bg-white rounded-md text-sm text-slate-700 focus:outline-none focus:ring-1 focus:ring-brand-800">
+                <option value="" data-i18n="allCities">All Cities</option>
               </select>
             </div>
 
@@ -329,7 +380,7 @@
             <div class="lg:col-span-2 flex items-center">
               <label class="inline-flex items-center cursor-pointer select-none">
                 <input type="checkbox" id="filter-coffee" onchange="filterDirectory()" class="rounded border-slate-300 text-brand-900 focus:ring-brand-800 h-4 w-4" />
-                <span class="ml-2 text-sm text-slate-700 font-medium">Coffee Chat Only</span>
+                <span data-i18n="coffeeFilter" class="ml-2 text-xs sm:text-sm text-slate-700 font-medium">Coffee Chat Only</span>
               </label>
             </div>
           </div>
@@ -341,77 +392,152 @@
         </div>
 
         <!-- Empty State -->
-        <div id="directory-empty" class="hidden text-center py-16 bg-white rounded-lg border border-slate-200">
-          <p class="text-slate-600 font-medium">No alumni profiles match your current filters.</p>
-          <button onclick="resetDirectoryFilters()" class="mt-3 text-sm text-brand-700 hover:underline font-medium">Reset all filters</button>
+        <div id="directory-empty" class="hidden text-center py-16 bg-white rounded-lg border border-purple-100">
+          <p data-i18n="noProfilesMatch" class="text-slate-600 font-medium">No profiles match your current filters.</p>
+          <button onclick="resetDirectoryFilters()" data-i18n="resetFilters" class="mt-3 text-sm text-brand-700 hover:underline font-medium">Reset all filters</button>
         </div>
       </div>
 
-      <!-- TAB 2: EVENT PROMOTION BOARD -->
+      <!-- ================================================================= -->
+      <!-- TAB 2: EVENT PROMOTION BOARD                                      -->
+      <!-- ================================================================= -->
       <div id="panel-events" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          <!-- Left Column: Events Feed (7 cols) -->
+          <!-- Left Column: Events Feed -->
           <div class="lg:col-span-7 space-y-5">
             <div class="flex items-center justify-between">
-              <h2 class="font-serif text-xl font-bold text-slate-900">Upcoming Alumni Events</h2>
-              <span class="text-xs text-slate-500">Sorted by event date</span>
+              <h2 data-i18n="upcomingEventsTitle" class="font-serif text-xl font-bold text-brand-900">Upcoming Alumni Events</h2>
+              <span data-i18n="sortedByDate" class="text-xs text-slate-500">Sorted by event date</span>
             </div>
 
             <div id="events-list" class="space-y-4">
-              <!-- Events populated dynamically by JS -->
+              <!-- Events populated dynamically -->
             </div>
 
-            <div id="events-empty" class="hidden bg-white rounded-lg border border-slate-200 p-10 text-center">
-              <p class="text-slate-600 font-medium text-sm">No upcoming events posted yet.</p>
-              <p class="text-xs text-slate-400 mt-1">Use the form on the right to share an event or gathering with fellow alumni.</p>
+            <div id="events-empty" class="hidden bg-white rounded-lg border border-purple-100 p-10 text-center">
+              <p data-i18n="noEventsYet" class="text-slate-600 font-medium text-sm">No upcoming events posted yet.</p>
             </div>
           </div>
 
-          <!-- Right Column: Post New Event Form (5 cols) -->
-          <div class="lg:col-span-5 bg-white rounded-lg border border-slate-200 shadow-sm p-6 sticky top-24">
-            <h3 class="font-serif text-lg font-bold text-brand-900 border-b border-slate-100 pb-3 mb-4">
+          <!-- Right Column: Post New Event Form -->
+          <div class="lg:col-span-5 bg-white rounded-lg border border-purple-100 shadow-xs p-6 sticky top-24">
+            <h3 data-i18n="postEventTitle" class="font-serif text-lg font-bold text-brand-900 border-b border-slate-100 pb-3 mb-4">
               Post an Alumni Event
             </h3>
             <form id="event-form" onsubmit="handleCreateEvent(event)" class="space-y-4">
               <div>
-                <label for="event-title" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Event Title *</label>
-                <input type="text" id="event-title" required placeholder="e.g., Tokyo Alumni Autumn Roundtable" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+                <label data-i18n="lblEventTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Event Title *</label>
+                <input type="text" id="event-title" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="event-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Date & Time *</label>
-                  <input type="datetime-local" id="event-date" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+                  <label data-i18n="lblEventDate" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Date & Time *</label>
+                  <input type="datetime-local" id="event-date" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
                 </div>
 
                 <div>
-                  <label for="event-format" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Format *</label>
-                  <select id="event-format" required class="w-full px-3 py-2 border border-slate-300 bg-white rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-brand-800 focus:border-brand-800">
-                    <option value="In-Person">In-Person</option>
-                    <option value="Online">Online</option>
+                  <label data-i18n="lblEventFormat" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Format *</label>
+                  <select id="event-format" required class="w-full px-3 py-2 border border-slate-300 bg-white rounded-md text-sm focus:ring-1 focus:ring-brand-800">
+                    <option value="In-Person" data-i18n="optInPerson">In-Person</option>
+                    <option value="Online" data-i18n="optOnline">Online</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label for="event-link" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Registration / Meet Link *</label>
-                <input type="url" id="event-link" required placeholder="https://..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+                <label data-i18n="lblEventLink" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Registration / Meet Link *</label>
+                <input type="url" id="event-link" required placeholder="https://..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
               </div>
 
               <div>
-                <label for="event-desc" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Description *</label>
-                <textarea id="event-desc" rows="3" required placeholder="Share venue details, agenda, or RSVP notes..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-brand-800 focus:border-brand-800"></textarea>
+                <label data-i18n="lblDescription" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Description *</label>
+                <textarea id="event-desc" rows="3" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800"></textarea>
               </div>
 
-              <button type="submit" id="event-submit-btn" class="w-full bg-brand-900 hover:bg-brand-800 text-white font-semibold py-2.5 px-4 rounded-md text-sm shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-900">
+              <button type="submit" id="event-submit-btn" data-i18n="btnPublishEvent" class="w-full bg-brand-900 hover:bg-brand-800 text-white font-semibold py-2.5 px-4 rounded-md text-sm shadow-xs transition">
                 Publish Event to Board
               </button>
             </form>
           </div>
-
         </div>
       </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: PROJECT OPEN-CALL                                          -->
+      <!-- ================================================================= -->
+      <div id="panel-projects" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Column: Open-Call Feed -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 data-i18n="openCallsTitle" class="font-serif text-xl font-bold text-brand-900">Project Open-Calls</h2>
+                <p data-i18n="openCallsSubtitle" class="text-xs text-slate-500 mt-0.5">Initiatives recruiting alumni and enrolled students to collaborate</p>
+              </div>
+            </div>
+
+            <div id="projects-list" class="space-y-4">
+              <!-- Projects populated dynamically -->
+            </div>
+
+            <div id="projects-empty" class="hidden bg-white rounded-lg border border-purple-100 p-10 text-center">
+              <p data-i18n="noProjectsYet" class="text-slate-600 font-medium text-sm">No active project open-calls yet.</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Post New Project Open-Call Form -->
+          <div class="lg:col-span-5 bg-white rounded-lg border border-purple-100 shadow-xs p-6 sticky top-24">
+            <h3 data-i18n="postProjectTitle" class="font-serif text-lg font-bold text-brand-900 border-b border-slate-100 pb-3 mb-4">
+              Post a Project Open-Call
+            </h3>
+            <form id="project-form" onsubmit="handleCreateProject(event)" class="space-y-4">
+              <div>
+                <label data-i18n="lblProjectTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Project Title *</label>
+                <input type="text" id="proj-title" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+              </div>
+
+              <div>
+                <label data-i18n="lblProjectDuration" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Project Duration *</label>
+                <input type="text" id="proj-duration" required data-i18n-placeholder="phProjectDuration" placeholder="e.g., April 2027 – August 2027 (5 months)" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label data-i18n="lblProjectLocationType" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Location *</label>
+                  <select id="proj-location-type" onchange="toggleProjectCityField()" required class="w-full px-3 py-2 border border-slate-300 bg-white rounded-md text-sm focus:ring-1 focus:ring-brand-800">
+                    <option value="Online" data-i18n="optOnline">Online</option>
+                    <option value="In-Person" data-i18n="optInPerson">In-Person</option>
+                  </select>
+                </div>
+
+                <!-- Conditional City Field when In-Person is selected -->
+                <div id="proj-city-wrapper" class="hidden">
+                  <label data-i18n="lblCity" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">City *</label>
+                  <input type="text" id="proj-city" data-i18n-placeholder="phCity" placeholder="e.g., Toyooka, Tokyo" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+                </div>
+              </div>
+
+              <div>
+                <label data-i18n="lblDescription" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Description *</label>
+                <textarea id="proj-desc" rows="3" required data-i18n-placeholder="phProjectDesc" placeholder="Describe project goals, roles needed, and how members can join..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800"></textarea>
+              </div>
+
+              <div>
+                <label data-i18n="lblWebsiteLinks" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Website Link *</label>
+                <input type="url" id="proj-link" required placeholder="https://..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+              </div>
+
+              <button type="submit" id="project-submit-btn" data-i18n="btnPublishProject" class="w-full bg-brand-900 hover:bg-brand-800 text-white font-semibold py-2.5 px-4 rounded-md text-sm shadow-xs transition">
+                Publish Open-Call
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
     </section>
 
   </main>
@@ -419,76 +545,130 @@
   <!-- ===================================================================== -->
   <!-- 4. SELF-EDITABLE PROFILE MODAL (Matches user's UID in "profiles")     -->
   <!-- ===================================================================== -->
-  <div id="profile-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
     <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
-      <!-- Backdrop -->
       <div onclick="closeProfileModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"></div>
 
-      <!-- Modal Dialog -->
-      <div class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-xl sm:w-full border border-slate-200">
+      <div class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full border border-purple-200">
         <div class="bg-brand-900 px-6 py-4 flex items-center justify-between">
-          <h3 class="font-serif text-lg font-bold text-white" id="modal-title">
-            My Alumni Directory Profile
+          <h3 data-i18n="modalProfileTitle" class="font-serif text-lg font-bold text-white">
+            My Directory Profile
           </h3>
-          <button onclick="closeProfileModal()" class="text-slate-300 hover:text-white focus:outline-none">
+          <button onclick="closeProfileModal()" class="text-purple-200 hover:text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <form id="profile-form" onsubmit="handleSaveProfile(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-          <p class="text-xs text-slate-500">
-            Information saved here is visible exclusively to verified members of the alumni network.
+        <form id="profile-form" onsubmit="handleSaveProfile(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+          <p data-i18n="modalProfileNote" class="text-xs text-slate-500">
+            Fields marked with * are mandatory. Optional fields help students and fellow alumni discover shared experiences.
           </p>
 
+          <!-- Mandatory Fields Section -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="prof-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Full Name *</label>
-              <input type="text" id="prof-name" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+              <label data-i18n="lblFullName" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Full Name *</label>
+              <input type="text" id="prof-name" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
             </div>
 
             <div>
-              <label for="prof-cohort" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Cohort Year *</label>
-              <input type="text" id="prof-cohort" required placeholder="e.g., 2021" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+              <label data-i18n="lblCohortYear" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Cohort Year *</label>
+              <input type="text" id="prof-cohort" required placeholder="e.g., 2026 / 1期生" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+            </div>
+          </div>
+
+          <!-- Enrolled Student Checkbox (Highlights Cohort badge in #fff497 Yellow) -->
+          <div class="flex items-center bg-amber-50/70 border border-amber-200 rounded-md px-3.5 py-2.5">
+            <input type="checkbox" id="prof-is-student" class="rounded border-slate-300 text-brand-900 focus:ring-brand-800 h-4 w-4" />
+            <label for="prof-is-student" data-i18n="lblIsStudent" class="ml-2.5 text-xs sm:text-sm font-medium text-slate-800 cursor-pointer">
+              I am currently an Enrolled Student (highlights cohort badge in yellow)
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label data-i18n="lblCurrentCity" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Current City *</label>
+              <input type="text" id="prof-city" required placeholder="e.g., Tokyo, Toyooka" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+            </div>
+
+            <div>
+              <label data-i18n="lblOrgRole" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Organization & Role *</label>
+              <input type="text" id="prof-org" required placeholder="e.g., Graduate Student / Consultant" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="prof-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Current City *</label>
-              <input type="text" id="prof-city" required placeholder="e.g., Tokyo, Singapore, Seoul" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+              <label data-i18n="lblContactAddress" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Contact Address (Email / SNS) *</label>
+              <input type="text" id="prof-contact" required placeholder="name@domain.com" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
             </div>
 
+            <!-- Optional Major Selection (Arts = #ffc7e0, Tourism = #6EC7E2) -->
             <div>
-              <label for="prof-org" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Organization & Role *</label>
-              <input type="text" id="prof-org" required placeholder="e.g., Policy Analyst, OECD" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+              <label data-i18n="lblMajor" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Major (Optional)</label>
+              <select id="prof-major" class="w-full px-3 py-2 border border-slate-300 bg-white rounded-md text-sm focus:ring-1 focus:ring-brand-800">
+                <option value="" data-i18n="optSelectMajor">-- Select Major --</option>
+                <option value="Arts" data-i18n="majorArts">Arts / 芸術文化</option>
+                <option value="Tourism" data-i18n="majorTourism">Tourism / 観光</option>
+              </select>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="prof-contact" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Contact Address (Email / LinkedIn) *</label>
-              <input type="text" id="prof-contact" required placeholder="name@domain.com or linkedin.com/in/..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
-            </div>
-
-            <div>
-              <label for="prof-photo" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Photo URL</label>
-              <input type="url" id="prof-photo" placeholder="https://..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
-            </div>
-          </div>
-
+          <!-- Mandatory Bio -->
           <div>
-            <label for="prof-bio" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Short Bio *</label>
-            <textarea id="prof-bio" rows="3" required placeholder="Briefly share your background, research/industry focus, or ways peers can collaborate..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800 focus:border-brand-800"></textarea>
+            <label data-i18n="lblBio" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Bio *</label>
+            <textarea id="prof-bio" rows="3" required class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800"></textarea>
+          </div>
+
+          <!-- Optional University & Experience Fields -->
+          <div class="border-t border-slate-200 pt-4 space-y-4">
+            <p data-i18n="optionalSectionHeader" class="text-xs font-bold uppercase tracking-wider text-brand-800">Optional Background Details</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="lblInternships" class="block text-xs font-semibold text-slate-700 mb-1">Internships</label>
+                <input type="text" id="prof-internships" placeholder="e.g., Toyooka City Hall, DMO..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+              </div>
+
+              <div>
+                <label data-i18n="lblClubs" class="block text-xs font-semibold text-slate-700 mb-1">Club Activities</label>
+                <input type="text" id="prof-clubs" placeholder="e.g., Dance Club, Theater..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="lblExtracurricular" class="block text-xs font-semibold text-slate-700 mb-1">Extracurricular Activities</label>
+                <input type="text" id="prof-extracurricular" placeholder="e.g., Student Council, Conferences..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+              </div>
+
+              <div>
+                <label data-i18n="lblPartTime" class="block text-xs font-semibold text-slate-700 mb-1">Part-time Jobs</label>
+                <input type="text" id="prof-parttime" placeholder="e.g., Hotel Front Desk, Cafe..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="lblWebsiteUrl" class="block text-xs font-semibold text-slate-700 mb-1">Personal / Portfolio URL</label>
+                <input type="url" id="prof-url" placeholder="https://..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+              </div>
+
+              <div>
+                <label data-i18n="lblPhotoUrl" class="block text-xs font-semibold text-slate-700 mb-1">Photo URL</label>
+                <input type="url" id="prof-photo" placeholder="https://..." class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
+              </div>
+            </div>
           </div>
 
           <!-- Open to Coffee Chat Toggle -->
-          <div class="bg-brand-50 border border-brand-100 rounded-md p-4 space-y-3">
+          <div class="bg-brand-50 border border-purple-200 rounded-md p-4 space-y-3">
             <div class="flex items-center justify-between">
               <div>
-                <span class="text-sm font-semibold text-brand-900 block">Open to Coffee Chat</span>
-                <span class="text-xs text-slate-600">Display a "Book Coffee Chat" button on your directory card.</span>
+                <span data-i18n="lblCoffeeToggle" class="text-sm font-semibold text-brand-900 block">Open to Coffee Chat</span>
+                <span data-i18n="descCoffeeToggle" class="text-xs text-slate-600">Display a "Book Coffee Chat" button on your card.</span>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" id="prof-coffee-toggle" onchange="toggleCoffeeUrlField()" class="sr-only peer" />
@@ -497,16 +677,16 @@
             </div>
 
             <div id="coffee-url-wrapper" class="hidden pt-1">
-              <label for="prof-coffee-url" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Google Calendar / Calendly Booking URL *</label>
-              <input type="url" id="prof-coffee-url" placeholder="https://calendly.com/your-name or https://calendar.app.google/..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800 focus:border-brand-800" />
+              <label data-i18n="lblCoffeeUrl" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Google Calendar / Calendly Booking URL *</label>
+              <input type="url" id="prof-coffee-url" placeholder="https://calendly.com/... or https://calendar.app.google/..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm focus:ring-1 focus:ring-brand-800" />
             </div>
           </div>
 
           <div class="pt-3 border-t border-slate-200 flex items-center justify-end space-x-3">
-            <button type="button" onclick="closeProfileModal()" class="px-4 py-2 border border-slate-300 rounded-md text-sm font-medium text-slate-700 bg-white hover:bg-slate-50">
+            <button type="button" onclick="closeProfileModal()" data-i18n="btnCancel" class="px-4 py-2 border border-slate-300 rounded-md text-sm font-medium text-slate-700 bg-white hover:bg-slate-50">
               Cancel
             </button>
-            <button type="submit" id="profile-save-btn" class="px-5 py-2 bg-brand-900 hover:bg-brand-800 text-white rounded-md text-sm font-semibold shadow-sm transition">
+            <button type="submit" id="profile-save-btn" data-i18n="btnSaveProfile" class="px-5 py-2 bg-brand-900 hover:bg-brand-800 text-white rounded-md text-sm font-semibold shadow-xs transition">
               Save Profile
             </button>
           </div>
@@ -516,10 +696,35 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- 5. FULL PROFILE DETAIL MODAL (Opens when tapping any directory card)  -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
+      <div onclick="closeDetailModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"></div>
+
+      <div class="relative inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full border border-purple-200">
+        <!-- Header Bar -->
+        <div class="bg-brand-900 px-6 py-4 flex items-center justify-between">
+          <span data-i18n="detailModalHeader" class="text-xs font-bold uppercase tracking-wider text-purple-200">Member Profile Details</span>
+          <button onclick="closeDetailModal()" class="text-purple-200 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dynamic Full Content Injected Here -->
+        <div id="detail-modal-body" class="p-6 sm:p-8 max-h-[82vh] overflow-y-auto space-y-6">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- TOAST NOTIFICATION                                                    -->
   <!-- ===================================================================== -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
-    <div id="toast-inner" class="bg-slate-900 text-white px-4 py-3 rounded-md shadow-lg text-sm font-medium flex items-center space-x-2">
+    <div id="toast-inner" class="bg-brand-900 text-white px-4 py-3 rounded-md shadow-lg text-sm font-medium flex items-center space-x-2">
       <span id="toast-message"></span>
     </div>
   </div>
@@ -527,19 +732,17 @@
   <!-- ===================================================================== -->
   <!-- FOOTER                                                                -->
   <!-- ===================================================================== -->
-  <footer class="bg-white border-t border-slate-200 mt-auto">
+  <footer class="bg-white border-t border-purple-100 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-      <!-- CUSTOMIZE: Footer Copyright & Links -->
-      <p>&copy; <span id="footer-year"></span> CAT Alumni Association. All rights reserved.</p>
+      <p>&copy; <span id="footer-year"></span> <span data-i18n="brandTitle">CAT Alumni Association</span>. All rights reserved.</p>
       <div class="flex space-x-6">
-        <span>Confidential Alumni Portal</span>
-        <a href="mailto:alumni-secretariat@example.org" class="hover:text-brand-900 transition">Contact Secretariat</a>
+        <a href="mailto:cat.houshikai@gmail.com" class="hover:text-brand-900 font-medium transition">cat.houshikai@gmail.com</a>
       </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- FIREBASE v10 MODULAR SDK & APPLICATION LOGIC                          -->
+  <!-- FIREBASE v10 MODULAR SDK & BILINGUAL APPLICATION LOGIC                -->
   <!-- ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -574,20 +777,259 @@
       appId: "1:582262560301:web:8ce7f9888b0cca48358aa4"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
     // Global State
+    let currentLang = 'en';
     let currentUser = null;
     let isVerifiedAlumni = false;
     let allProfiles = [];
     let allEvents = [];
+    let allProjects = [];
     let currentUserProfile = null;
 
     document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // -----------------------------------------------------------------------
+    // BILINGUAL DICTIONARY (EN / JA)
+    // -----------------------------------------------------------------------
+    const i18n = {
+      en: {
+        brandTitle: "CAT Alumni Association",
+        brandSubtitle: "Professional College of Arts and Tourism",
+        signInBtn: "Sign in with Google",
+        myProfileBtn: "My Profile",
+        signOutBtn: "Sign Out",
+        loadingText: "Verifying credentials & connecting to portal...",
+        heroBadge: "Official Alumni & Enrolled Students Portal",
+        heroHeadline: "Staying in Touch with Alumni and Enrolled Students Even After Graduating from Professional College of Arts and Tourism. Connect, Communicate, Imagine the World We Can Create Together.",
+        heroSubheadline: "Access the verified alumni directory, schedule 1-on-1 peer coffee chats, and stay informed on alumni events or calls for projects. Enrolled students can contact any alumni who you are interested in talking to. Vision your future together with your alumni.",
+        heroVerifyNotice: '<strong>Verification Notice:</strong> When signing in with your Google account, please contact <a href="mailto:cat.houshikai@gmail.com" class="underline font-bold text-white hover:text-purple-200">cat.houshikai@gmail.com</a> to inform us of your <strong>birth name</strong> and <strong>graduation year (or expected graduation year)</strong> for verification. Verification will be checked within <strong>1 week</strong>.',
+        overviewTitle: "About the Network",
+        overviewDesc: "A dedicated digital commons bridging graduates and current students of the Professional College of Arts and Tourism across Arts and Tourism fields.",
+        pillar1Title: "Alumni & Student Directory",
+        pillar1Desc: "Explore profiles by Arts or Tourism major, graduation cohort, internships, extracurriculars, and current career paths.",
+        pillar2Title: "1-on-1 Coffee Chats",
+        pillar2Desc: "Enrolled students and graduates can directly book 1-on-1 career or project chats with alumni open to mentoring.",
+        pillar3Title: "Events & Project Open-Calls",
+        pillar3Desc: "Discover alumni gatherings or recruit fellow graduates and students to collaborate on new creative and regional initiatives.",
+        pendingTitle: "Access Pending Verification",
+        pendingSignedInAs: "Signed in as:",
+        pendingInstruction1: "To protect member privacy, portal access is restricted to verified alumni and enrolled students.",
+        pendingInstruction2: 'Please contact <a href="mailto:cat.houshikai@gmail.com" class="text-brand-700 underline font-bold">cat.houshikai@gmail.com</a> to inform us of your <strong>birth name</strong> and <strong>graduation year</strong> for verification. The verification will be checked within <strong>1 week</strong>.',
+        portalHeading: "Alumni & Student Commons",
+        portalSubheading: "Verified member directory, events, and project open-calls",
+        completeProfilePrompt: "You haven't listed yourself in the directory yet.",
+        createProfileLink: "Create Profile →",
+        tabDirectory: "Member Directory",
+        tabEvents: "Event Promotion Board",
+        tabProjects: "Project Open-Call",
+        legendLabel: "Color Legend:",
+        majorArts: "Arts / 芸術文化",
+        majorTourism: "Tourism / 観光",
+        enrolledBadge: "Enrolled Student / 在学生",
+        searchPlaceholder: "Search name, org, internships, clubs, bio...",
+        allMajors: "All Majors",
+        allCohorts: "All Cohorts",
+        allCities: "All Cities",
+        coffeeFilter: "Coffee Chat Only",
+        noProfilesMatch: "No profiles match your current filters.",
+        resetFilters: "Reset all filters",
+        upcomingEventsTitle: "Upcoming Alumni Events",
+        sortedByDate: "Sorted by event date",
+        noEventsYet: "No upcoming events posted yet.",
+        postEventTitle: "Post an Alumni Event",
+        lblEventTitle: "Event Title *",
+        lblEventDate: "Date & Time *",
+        lblEventFormat: "Format *",
+        optInPerson: "In-Person",
+        optOnline: "Online",
+        lblEventLink: "Registration / Meet Link *",
+        lblDescription: "Description *",
+        btnPublishEvent: "Publish Event to Board",
+        openCallsTitle: "Project Open-Calls",
+        openCallsSubtitle: "Initiatives recruiting alumni and enrolled students to collaborate",
+        noProjectsYet: "No active project open-calls yet.",
+        postProjectTitle: "Post a Project Open-Call",
+        lblProjectTitle: "Project Title *",
+        lblProjectDuration: "Project Duration *",
+        phProjectDuration: "e.g., April 2027 – August 2027 (5 months)",
+        lblProjectLocationType: "Location *",
+        lblCity: "City *",
+        phCity: "e.g., Toyooka, Tokyo",
+        phProjectDesc: "Describe project goals, roles needed, and how members can join...",
+        lblWebsiteLinks: "Website Link *",
+        btnPublishProject: "Publish Open-Call",
+        modalProfileTitle: "My Directory Profile",
+        modalProfileNote: "Fields marked with * are mandatory. Optional fields help students and fellow alumni discover shared experiences.",
+        lblFullName: "Full Name *",
+        lblCohortYear: "Cohort Year *",
+        lblIsStudent: "I am currently an Enrolled Student (highlights cohort badge in yellow)",
+        lblCurrentCity: "Current City *",
+        lblOrgRole: "Organization & Role *",
+        lblContactAddress: "Contact Address (Email / SNS) *",
+        lblMajor: "Major (Optional)",
+        optSelectMajor: "-- Select Major --",
+        lblBio: "Bio *",
+        optionalSectionHeader: "Optional Background Details",
+        lblInternships: "Internships",
+        lblClubs: "Club Activities",
+        lblExtracurricular: "Extracurricular Activities",
+        lblPartTime: "Part-time Jobs",
+        lblWebsiteUrl: "Personal / Portfolio URL",
+        lblPhotoUrl: "Photo URL",
+        lblCoffeeToggle: "Open to Coffee Chat",
+        descCoffeeToggle: "Display a \"Book Coffee Chat\" button on your card.",
+        lblCoffeeUrl: "Google Calendar / Calendly Booking URL *",
+        btnCancel: "Cancel",
+        btnSaveProfile: "Save Profile",
+        detailModalHeader: "Member Profile Details",
+        btnBookCoffee: "Book Coffee Chat",
+        tapToExpand: "Tap card to read full profile",
+        cohortPrefix: "Cohort",
+        postedBy: "Posted by",
+        joinOnlineBtn: "Join / Register Online",
+        eventDetailsBtn: "Event Details & RSVP",
+        visitProjectBtn: "Visit Project Website"
+      },
+      ja: {
+        brandTitle: "芸文観-豊紫会",
+        brandSubtitle: "芸術文化観光専門職大学 同窓会ネットワーク",
+        signInBtn: "Googleでログイン",
+        myProfileBtn: "マイプロフィール",
+        signOutBtn: "ログアウト",
+        loadingText: "認証情報を確認中...",
+        heroBadge: "同窓生・在学生 公式ポータルサイト",
+        heroHeadline: "芸術文化観光専門職大学を卒業した後も、同窓生と在学生がつながり続ける場所。つながり、語り合い、共に創る未来を思い描こう。",
+        heroSubheadline: "認証済み同窓生名簿へのアクセス、1対1のコーヒーチャットの予約、同窓会イベントやプロジェクト募集情報のチェックができます。在学生も興味のある卒業生へ気軽に連絡可能。同窓生と共に自分の未来を描きましょう。",
+        heroVerifyNotice: '<strong>【初回ログイン時の認証について】</strong> Googleアカウントでログイン後、本人確認のため <a href="mailto:cat.houshikai@gmail.com" class="underline font-bold text-white hover:text-purple-200">cat.houshikai@gmail.com</a> まで<strong>「出生時の氏名（旧姓含む）」</strong>と<strong>「卒業年度（在学生は卒業予定年度）」</strong>をご連絡ください。確認作業は<strong>1週間以内</strong>に行われます。',
+        overviewTitle: "ネットワークについて",
+        overviewDesc: "芸術文化・観光の両分野で活躍する卒業生と在学生をつなぎ、世代を超えた対話と協働を生み出すコミュニティです。",
+        pillar1Title: "同窓生・在学生ディレクトリ",
+        pillar1Desc: "専攻（芸術文化・観光）、卒業期、インターンシップ、部活・課外活動、現在の所属などからメンバーを検索できます。",
+        pillar2Title: "1対1 コーヒーチャット",
+        pillar2Desc: "在学生や卒業生が、相談受付中の先輩・同期へ直接1対1のオンライン・対面面談を予約できます。",
+        pillar3Title: "イベント・プロジェクト公募",
+        pillar3Desc: "同窓生主催の交流会や、卒業生・在学生の参加を募る新規プロジェクトの募集情報を共有できます。",
+        pendingTitle: "認証確認待ち（アクセス制限中）",
+        pendingSignedInAs: "ログイン中のアカウント:",
+        pendingInstruction1: "メンバーのプライバシー保護のため、本ポータルは認証済みの同窓生・在学生のみ利用可能です。",
+        pendingInstruction2: '認証手続きのため、<a href="mailto:cat.houshikai@gmail.com" class="text-brand-700 underline font-bold">cat.houshikai@gmail.com</a> まで<strong>「出生時の氏名」</strong>と<strong>「卒業年度（在学生は卒業予定年度）」</strong>をお知らせください。<strong>1週間以内</strong>に確認・承認いたします。',
+        portalHeading: "芸文観-豊紫会 コモンズ",
+        portalSubheading: "認証済みメンバー名簿・イベント掲示板・プロジェクト公募",
+        completeProfilePrompt: "まだディレクトリにプロフィールが登録されていません。",
+        createProfileLink: "プロフィールを作成 →",
+        tabDirectory: "メンバー名簿",
+        tabEvents: "イベント掲示板",
+        tabProjects: "プロジェクト公募",
+        legendLabel: "カラー凡例:",
+        majorArts: "芸術文化 / Arts",
+        majorTourism: "観光 / Tourism",
+        enrolledBadge: "在学生 / Enrolled Student",
+        searchPlaceholder: "名前、所属、インターン、部活、自己紹介で検索...",
+        allMajors: "すべての専攻",
+        allCohorts: "すべての期・卒業年",
+        allCities: "すべての都市",
+        coffeeFilter: "コーヒーチャット可のみ",
+        noProfilesMatch: "条件に一致するプロフィールが見つかりませんでした。",
+        resetFilters: "フィルターをリセット",
+        upcomingEventsTitle: "開催予定のイベント",
+        sortedByDate: "開催日時順",
+        noEventsYet: "現在予定されているイベントはありません。",
+        postEventTitle: "イベントを投稿する",
+        lblEventTitle: "イベント名 *",
+        lblEventDate: "開催日時 *",
+        lblEventFormat: "開催形式 *",
+        optInPerson: "対面 (In-Person)",
+        optOnline: "オンライン (Online)",
+        lblEventLink: "申込・ミーティングURL *",
+        lblDescription: "詳細説明 *",
+        btnPublishEvent: "イベントを公開する",
+        openCallsTitle: "プロジェクト公募一覧",
+        openCallsSubtitle: "同窓生・在学生の参加や協働を募集しているプロジェクト",
+        noProjectsYet: "現在募集中のプロジェクトはありません。",
+        postProjectTitle: "プロジェクトメンバーを募集する",
+        lblProjectTitle: "プロジェクト名 *",
+        lblProjectDuration: "プロジェクト期間 *",
+        phProjectDuration: "例：2027年4月〜2027年8月（5ヶ月間）",
+        lblProjectLocationType: "活動場所 *",
+        lblCity: "開催都市 *",
+        phCity: "例：豊岡市、東京都",
+        phProjectDesc: "プロジェクトの目的、募集したい役割、応募方法などを記入してください...",
+        lblWebsiteLinks: "関連ウェブサイトURL *",
+        btnPublishProject: "公募を投稿する",
+        modalProfileTitle: "マイプロフィール編集",
+        modalProfileNote: "「*」は必須項目です。任意項目を入力すると、共通の経験を持つ在学生や同窓生とつながりやすくなります。",
+        lblFullName: "氏名 *",
+        lblCohortYear: "卒業年度・期 *",
+        lblIsStudent: "現在「在学生」である（期バッジが黄色で表示されます）",
+        lblCurrentCity: "現在の居住都市 *",
+        lblOrgRole: "所属・役職（大学・企業など） *",
+        lblContactAddress: "連絡先（メール・SNS等） *",
+        lblMajor: "専攻（任意）",
+        optSelectMajor: "-- 専攻を選択 --",
+        lblBio: "自己紹介 (Bio) *",
+        optionalSectionHeader: "任意プロフィール項目",
+        lblInternships: "インターンシップ経験",
+        lblClubs: "部活動・サークル",
+        lblExtracurricular: "課外活動・学生団体",
+        lblPartTime: "アルバイト経験",
+        lblWebsiteUrl: "個人サイト・SNSリンク (URL)",
+        lblPhotoUrl: "プロフィール画像URL",
+        lblCoffeeToggle: "コーヒーチャットを受け付ける",
+        descCoffeeToggle: "カードに「コーヒーチャット予約」ボタンを表示します。",
+        lblCoffeeUrl: "Googleカレンダー / Calendly 予約URL *",
+        btnCancel: "キャンセル",
+        btnSaveProfile: "プロフィールを保存",
+        detailModalHeader: "メンバー詳細プロフィール",
+        btnBookCoffee: "コーヒーチャットを予約",
+        tapToExpand: "タップして全文を表示",
+        cohortPrefix: "期 / Cohort",
+        postedBy: "投稿者:",
+        joinOnlineBtn: "オンライン参加・申込",
+        eventDetailsBtn: "イベント詳細・申込",
+        visitProjectBtn: "プロジェクト詳細リンク"
+      }
+    };
+
+    window.toggleLanguage = () => {
+      currentLang = currentLang === 'en' ? 'ja' : 'en';
+      applyLanguage();
+    };
+
+    function applyLanguage() {
+      const dict = i18n[currentLang];
+      document.body.classList.toggle('lang-ja', currentLang === 'ja');
+      document.getElementById('lang-toggle-label').textContent = currentLang === 'en' ? '日本語' : 'English';
+
+      // Translate static text & HTML
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          if (key === 'heroVerifyNotice' || key === 'pendingInstruction2') {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      // Translate placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      // Re-render dynamic lists so badges and buttons match active language
+      if (isVerifiedAlumni) {
+        filterDirectory();
+        renderEventsList();
+        renderProjectsList();
+      }
+    }
 
     // -----------------------------------------------------------------------
     // AUTHENTICATION & VERIFIED ALUMNI GATE
@@ -604,7 +1046,7 @@
     window.handleSignOut = async () => {
       try {
         await signOut(auth);
-        showToast("Signed out successfully.");
+        showToast(currentLang === 'ja' ? "ログアウトしました。" : "Signed out successfully.");
       } catch (error) {
         console.error("Sign-out error:", error);
       }
@@ -615,12 +1057,10 @@
       isVerifiedAlumni = false;
 
       if (!user) {
-        // Logged Out -> Show Public Home View
         setView('public');
         return;
       }
 
-      // Logged In -> Check "approved_emails" collection where doc ID is lowercase email
       setView('loading');
       try {
         const normalizedEmail = user.email.toLowerCase().trim();
@@ -631,26 +1071,22 @@
           isVerifiedAlumni = true;
           setupVerifiedNav(user);
           setView('portal');
-          await Promise.all([loadProfiles(), loadEvents()]);
+          await Promise.all([loadProfiles(), loadEvents(), loadProjects()]);
         } else {
-          // Not in approved_emails -> Show Access Pending Verification Gate
           document.getElementById('pending-user-email').textContent = normalizedEmail;
           setView('pending');
         }
       } catch (error) {
         console.error("Verification check failed:", error);
-        // If Firestore rules deny read on unapproved emails, treat gracefully as pending verification
         document.getElementById('pending-user-email').textContent = user.email.toLowerCase();
         setView('pending');
       }
     });
 
     function setView(viewName) {
-      const views = ['loading', 'public', 'pending', 'portal'];
-      views.forEach(v => {
+      ['loading', 'public', 'pending', 'portal'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
       });
-
       document.getElementById('nav-logged-out').classList.toggle('hidden', viewName !== 'public');
       document.getElementById('nav-verified').classList.toggle('hidden', viewName !== 'portal');
     }
@@ -658,31 +1094,26 @@
     function setupVerifiedNav(user) {
       document.getElementById('nav-user-email').textContent = user.email;
       const avatarEl = document.getElementById('nav-user-avatar');
-      avatarEl.src = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || 'Alumni')}&background=0F2942&color=fff`;
+      avatarEl.src = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || 'Member')}&background=2E1065&color=fff`;
     }
 
     // -----------------------------------------------------------------------
     // PORTAL NAVIGATION TABS
     // -----------------------------------------------------------------------
     window.switchPortalTab = (tab) => {
-      const isDir = tab === 'directory';
-      document.getElementById('panel-directory').classList.toggle('hidden', !isDir);
-      document.getElementById('panel-events').classList.toggle('hidden', isDir);
-
-      const dirBtn = document.getElementById('tab-btn-directory');
-      const evtBtn = document.getElementById('tab-btn-events');
-
-      if (isDir) {
-        dirBtn.className = "border-brand-900 text-brand-900 whitespace-nowrap pb-3.5 px-1 border-b-2 font-semibold text-sm flex items-center gap-2 transition";
-        evtBtn.className = "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap pb-3.5 px-1 border-b-2 font-medium text-sm flex items-center gap-2 transition";
-      } else {
-        evtBtn.className = "border-brand-900 text-brand-900 whitespace-nowrap pb-3.5 px-1 border-b-2 font-semibold text-sm flex items-center gap-2 transition";
-        dirBtn.className = "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap pb-3.5 px-1 border-b-2 font-medium text-sm flex items-center gap-2 transition";
-      }
+      const tabs = ['directory', 'events', 'projects'];
+      tabs.forEach(t => {
+        const isActive = t === tab;
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', !isActive);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.className = isActive
+          ? "border-brand-900 text-brand-900 whitespace-nowrap pb-3.5 px-1 border-b-2 font-semibold text-sm flex items-center gap-2 transition"
+          : "border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap pb-3.5 px-1 border-b-2 font-medium text-sm flex items-center gap-2 transition";
+      });
     };
 
     // -----------------------------------------------------------------------
-    // MEMBER DIRECTORY (Load, Filter, Render)
+    // MEMBER DIRECTORY (Load, Filter, Render & Full Detail Modal)
     // -----------------------------------------------------------------------
     async function loadProfiles() {
       try {
@@ -698,10 +1129,8 @@
           }
         });
 
-        // Sort alphabetically by name
         allProfiles.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
 
-        // Toggle prompt banner if current user hasn't created a profile yet
         document.getElementById('complete-profile-banner').classList.toggle('hidden', !!currentUserProfile);
         document.getElementById('directory-count-badge').textContent = allProfiles.length;
 
@@ -709,7 +1138,6 @@
         filterDirectory();
       } catch (error) {
         console.error("Error loading profiles:", error);
-        showToast("Could not load alumni directory.", true);
       }
     }
 
@@ -720,35 +1148,33 @@
       const cohorts = [...new Set(allProfiles.map(p => (p.cohortYear || '').trim()).filter(Boolean))].sort().reverse();
       const cities = [...new Set(allProfiles.map(p => (p.city || '').trim()).filter(Boolean))].sort();
 
-      cohortSelect.innerHTML = '<option value="">All Cohort Years</option>' +
-        cohorts.map(c => `<option value="${escapeHtml(c)}">Cohort ${escapeHtml(c)}</option>`).join('');
+      cohortSelect.innerHTML = `<option value="">${i18n[currentLang].allCohorts}</option>` +
+        cohorts.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 
-      citySelect.innerHTML = '<option value="">All Cities</option>' +
+      citySelect.innerHTML = `<option value="">${i18n[currentLang].allCities}</option>` +
         cities.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
     }
 
     window.filterDirectory = () => {
       const queryStr = document.getElementById('search-input').value.toLowerCase().trim();
+      const majorFilter = document.getElementById('filter-major').value;
       const cohortFilter = document.getElementById('filter-cohort').value;
       const cityFilter = document.getElementById('filter-city').value;
       const coffeeOnly = document.getElementById('filter-coffee').checked;
 
       const filtered = allProfiles.filter(p => {
+        const matchesMajor = !majorFilter || (p.major || '') === majorFilter;
         const matchesCohort = !cohortFilter || (p.cohortYear || '').trim() === cohortFilter;
         const matchesCity = !cityFilter || (p.city || '').trim() === cityFilter;
         const matchesCoffee = !coffeeOnly || Boolean(p.openToCoffeeChat && p.coffeeChatUrl);
 
         const searchableText = [
-          p.name,
-          p.organizationRole,
-          p.city,
-          p.cohortYear,
-          p.bio,
-          p.contactAddress
+          p.name, p.organizationRole, p.city, p.cohortYear, p.major,
+          p.bio, p.contactAddress, p.internships, p.clubActivities,
+          p.extracurricularActivities, p.partTimeJobs
         ].join(' ').toLowerCase();
 
-        const matchesQuery = !queryStr || searchableText.includes(queryStr);
-        return matchesCohort && matchesCity && matchesCoffee && matchesQuery;
+        return matchesMajor && matchesCohort && matchesCity && matchesCoffee && (!queryStr || searchableText.includes(queryStr));
       });
 
       renderDirectoryCards(filtered);
@@ -756,15 +1182,35 @@
 
     window.resetDirectoryFilters = () => {
       document.getElementById('search-input').value = '';
+      document.getElementById('filter-major').value = '';
       document.getElementById('filter-cohort').value = '';
       document.getElementById('filter-city').value = '';
       document.getElementById('filter-coffee').checked = false;
       filterDirectory();
     };
 
+    function getMajorBadgeHtml(major) {
+      if (major === 'Arts') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold text-slate-900" style="background-color: #ffc7e0;">${currentLang === 'ja' ? '芸術文化' : 'Arts / 芸術文化'}</span>`;
+      }
+      if (major === 'Tourism') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold text-slate-900" style="background-color: #6EC7E2;">${currentLang === 'ja' ? '観光' : 'Tourism / 観光'}</span>`;
+      }
+      return '';
+    }
+
+    function getCohortBadgeHtml(cohortYear, isEnrolledStudent) {
+      const label = escapeHtml(cohortYear || 'N/A');
+      if (isEnrolledStudent) {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold text-slate-900 border border-amber-300" style="background-color: #fff497;">${label} (${currentLang === 'ja' ? '在学生' : 'Student'})</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-900 border border-purple-200">${label}</span>`;
+    }
+
     function renderDirectoryCards(profiles) {
       const grid = document.getElementById('directory-grid');
       const emptyEl = document.getElementById('directory-empty');
+      const dict = i18n[currentLang];
 
       if (profiles.length === 0) {
         grid.innerHTML = '';
@@ -774,75 +1220,81 @@
 
       emptyEl.classList.add('hidden');
       grid.innerHTML = profiles.map(p => {
-        const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name || 'Alumni')}&background=0F2942&color=fff&size=128`;
+        const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name || 'Member')}&background=2E1065&color=fff&size=128`;
         const photo = p.photoUrl ? escapeHtml(p.photoUrl) : fallbackAvatar;
         const isSelf = currentUser && p.id === currentUser.uid;
         const hasCoffeeChat = p.openToCoffeeChat && p.coffeeChatUrl;
 
-        // Format contact link smartly (mailto, https, or plain text)
-        const contactRaw = (p.contactAddress || '').trim();
-        let contactHtml = escapeHtml(contactRaw);
-        if (contactRaw.includes('@') && !contactRaw.startsWith('http')) {
-          contactHtml = `<a href="mailto:${escapeHtml(contactRaw)}" class="text-brand-700 hover:underline break-all">${escapeHtml(contactRaw)}</a>`;
-        } else if (contactRaw.startsWith('http://') || contactRaw.startsWith('https://')) {
-          contactHtml = `<a href="${escapeHtml(contactRaw)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:underline break-all">${escapeHtml(contactRaw)}</a>`;
-        } else if (contactRaw.includes('.')) {
-          contactHtml = `<a href="https://${escapeHtml(contactRaw)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:underline break-all">${escapeHtml(contactRaw)}</a>`;
+        // Top accent border color based on Major (#ffc7e0 for Arts, #6EC7E2 for Tourism)
+        let topBorderStyle = 'border-t-4 border-t-brand-900';
+        let customBorderInline = '';
+        if (p.major === 'Arts') {
+          topBorderStyle = 'border-t-4';
+          customBorderInline = 'border-top-color: #ffc7e0;';
+        } else if (p.major === 'Tourism') {
+          topBorderStyle = 'border-t-4';
+          customBorderInline = 'border-top-color: #6EC7E2;';
         }
 
         return `
-          <article class="bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+          <article onclick="openDetailModal('${p.id}')" style="${customBorderInline}" class="cursor-pointer bg-white rounded-lg border border-slate-200 ${topBorderStyle} shadow-xs hover:shadow-md hover:border-purple-300 transition flex flex-col justify-between overflow-hidden group">
             <div class="p-6">
-              <!-- Card Header: Avatar, Name, Cohort Badge -->
-              <div class="flex items-start space-x-4">
-                <img src="${photo}" onerror="this.src='${fallbackAvatar}'" alt="${escapeHtml(p.name)}" class="w-16 h-16 rounded-full object-cover border border-slate-200 flex-shrink-0 bg-slate-100" />
+              <!-- Badges Row: Cohort (Yellow if student) + Major (Pink/Light Blue) -->
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${getCohortBadgeHtml(p.cohortYear, p.isEnrolledStudent)}
+                  ${getMajorBadgeHtml(p.major)}
+                </div>
+                ${isSelf ? `<button onclick="event.stopPropagation(); openProfileModal()" class="text-xs text-brand-700 hover:text-brand-900 font-bold underline">Edit</button>` : ''}
+              </div>
+
+              <!-- Avatar + Name + Org -->
+              <div class="flex items-start space-x-3.5">
+                <img src="${photo}" onerror="this.src='${fallbackAvatar}'" alt="${escapeHtml(p.name)}" class="w-14 h-14 rounded-full object-cover border border-slate-200 flex-shrink-0 bg-slate-100" />
                 <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-brand-50 text-brand-900 border border-brand-100">
-                      Cohort ${escapeHtml(p.cohortYear || 'N/A')}
-                    </span>
-                    ${isSelf ? `<button onclick="openProfileModal()" class="text-xs text-slate-400 hover:text-brand-800 font-medium underline">Edit</button>` : ''}
-                  </div>
-                  <h3 class="font-serif font-bold text-lg text-slate-900 mt-1.5 truncate" title="${escapeHtml(p.name)}">
+                  <h3 class="font-serif font-bold text-lg text-slate-900 group-hover:text-brand-800 transition truncate">
                     ${escapeHtml(p.name)}
                   </h3>
-                  <p class="text-sm font-medium text-brand-800 leading-snug mt-0.5">
+                  <p class="text-sm font-medium text-brand-800 leading-snug mt-0.5 line-clamp-2">
                     ${escapeHtml(p.organizationRole || '')}
                   </p>
                 </div>
               </div>
 
-              <!-- Location & Contact Metadata -->
-              <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+              <!-- City & Contact -->
+              <div class="mt-4 pt-3 border-t border-slate-100 space-y-1 text-xs text-slate-600">
                 <div class="flex items-center">
-                  <svg class="w-3.5 h-3.5 mr-2 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-3.5 h-3.5 mr-1.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  <span>${escapeHtml(p.city || 'Location unlisted')}</span>
+                  <span class="truncate">${escapeHtml(p.city || '')}</span>
                 </div>
-                <div class="flex items-start">
-                  <svg class="w-3.5 h-3.5 mr-2 mt-0.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex items-center">
+                  <svg class="w-3.5 h-3.5 mr-1.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  <span>${contactHtml || 'No contact provided'}</span>
+                  <span class="truncate">${escapeHtml(p.contactAddress || '')}</span>
                 </div>
               </div>
 
-              <!-- Bio -->
-              <p class="mt-4 text-sm text-slate-600 leading-relaxed line-clamp-4">
+              <!-- Bio Preview + Tap hint -->
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed line-clamp-3">
                 ${escapeHtml(p.bio || '')}
+              </p>
+              <p class="mt-2 text-[11px] font-semibold text-brand-700 group-hover:underline">
+                ${dict.tapToExpand} &rarr;
               </p>
             </div>
 
-            <!-- Card Footer: Coffee Chat CTA (Only shown if toggled ON) -->
+            <!-- Coffee Chat Button (Stop propagation so clicking button opens Calendly directly) -->
             ${hasCoffeeChat ? `
-              <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100">
-                <a href="${escapeHtml(p.coffeeChatUrl)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2 rounded-md text-xs font-semibold text-white bg-brand-900 hover:bg-brand-800 shadow-xs transition">
-                  <svg class="w-4 h-4 mr-2 text-accent-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div class="px-6 py-3 bg-brand-50/70 border-t border-purple-100">
+                <a href="${escapeHtml(p.coffeeChatUrl)}" onclick="event.stopPropagation()" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2 rounded-md text-xs font-semibold text-white bg-brand-900 hover:bg-brand-800 shadow-xs transition">
+                  <svg class="w-4 h-4 mr-2 text-purple-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
-                  Book Coffee Chat
+                  ${dict.btnBookCoffee}
                 </a>
               </div>
             ` : ''}
@@ -851,20 +1303,104 @@
       }).join('');
     }
 
+    // Open Full Profile Detail Modal when user taps any card
+    window.openDetailModal = (profileId) => {
+      const p = allProfiles.find(item => item.id === profileId);
+      if (!p) return;
+
+      const dict = i18n[currentLang];
+      const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name || 'Member')}&background=2E1065&color=fff&size=128`;
+      const photo = p.photoUrl ? escapeHtml(p.photoUrl) : fallbackAvatar;
+      const hasCoffeeChat = p.openToCoffeeChat && p.coffeeChatUrl;
+
+      const optionalItems = [
+        { label: dict.lblInternships, val: p.internships },
+        { label: dict.lblClubs, val: p.clubActivities },
+        { label: dict.lblExtracurricular, val: p.extracurricularActivities },
+        { label: dict.lblPartTime, val: p.partTimeJobs },
+      ].filter(item => item.val && item.val.trim() !== '');
+
+      const bodyEl = document.getElementById('detail-modal-body');
+      bodyEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 border-b border-slate-100 pb-5">
+          <img src="${photo}" onerror="this.src='${fallbackAvatar}'" alt="${escapeHtml(p.name)}" class="w-20 h-20 rounded-full object-cover border-2 border-purple-200 flex-shrink-0" />
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              ${getCohortBadgeHtml(p.cohortYear, p.isEnrolledStudent)}
+              ${getMajorBadgeHtml(p.major)}
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-slate-900">${escapeHtml(p.name)}</h2>
+            <p class="text-sm font-semibold text-brand-800">${escapeHtml(p.organizationRole || '')}</p>
+            <p class="text-xs text-slate-500">📍 ${escapeHtml(p.city || '')} &nbsp;|&nbsp; ✉️ ${escapeHtml(p.contactAddress || '')}</p>
+          </div>
+        </div>
+
+        <!-- Full Bio (Unclipped) -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">${dict.lblBio.replace('*', '')}</h4>
+          <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-slate-50 p-4 rounded-lg border border-slate-100">${escapeHtml(p.bio || '')}</p>
+        </div>
+
+        <!-- Optional Experience Grid -->
+        ${optionalItems.length > 0 ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${optionalItems.map(item => `
+              <div class="bg-brand-50/50 border border-purple-100 rounded-lg p-3.5">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-800 mb-1">${escapeHtml(item.label)}</span>
+                <p class="text-sm text-slate-800 whitespace-pre-line">${escapeHtml(item.val)}</p>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <!-- External Portfolio / Personal URL -->
+        ${p.websiteUrl ? `
+          <div class="text-xs">
+            <span class="font-bold text-slate-600">URL: </span>
+            <a href="${escapeHtml(p.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline break-all">${escapeHtml(p.websiteUrl)}</a>
+          </div>
+        ` : ''}
+
+        <!-- Action Buttons -->
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
+          ${hasCoffeeChat ? `
+            <a href="${escapeHtml(p.coffeeChatUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-md text-sm font-semibold text-white bg-brand-900 hover:bg-brand-800 shadow-xs transition">
+              ${dict.btnBookCoffee}
+            </a>
+          ` : ''}
+          <button onclick="closeDetailModal()" class="px-4 py-2.5 border border-slate-300 rounded-md text-sm font-medium text-slate-700 bg-white hover:bg-slate-50">
+            ${dict.btnCancel}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    };
+
+    window.closeDetailModal = () => {
+      document.getElementById('detail-modal').classList.add('hidden');
+    };
+
     // -----------------------------------------------------------------------
     // SELF-EDITABLE PROFILE MODAL (Firestore "profiles" matched by UID)
     // -----------------------------------------------------------------------
     window.openProfileModal = () => {
       if (!currentUser || !isVerifiedAlumni) return;
 
-      // Pre-fill from existing Firestore profile or Google Account defaults
       document.getElementById('prof-name').value = currentUserProfile?.name || currentUser.displayName || '';
       document.getElementById('prof-cohort').value = currentUserProfile?.cohortYear || '';
+      document.getElementById('prof-is-student').checked = Boolean(currentUserProfile?.isEnrolledStudent);
       document.getElementById('prof-city').value = currentUserProfile?.city || '';
       document.getElementById('prof-org').value = currentUserProfile?.organizationRole || '';
       document.getElementById('prof-contact').value = currentUserProfile?.contactAddress || currentUser.email || '';
-      document.getElementById('prof-photo').value = currentUserProfile?.photoUrl || currentUser.photoURL || '';
+      document.getElementById('prof-major').value = currentUserProfile?.major || '';
       document.getElementById('prof-bio').value = currentUserProfile?.bio || '';
+      document.getElementById('prof-internships').value = currentUserProfile?.internships || '';
+      document.getElementById('prof-clubs').value = currentUserProfile?.clubActivities || '';
+      document.getElementById('prof-extracurricular').value = currentUserProfile?.extracurricularActivities || '';
+      document.getElementById('prof-parttime').value = currentUserProfile?.partTimeJobs || '';
+      document.getElementById('prof-url').value = currentUserProfile?.websiteUrl || '';
+      document.getElementById('prof-photo').value = currentUserProfile?.photoUrl || currentUser.photoURL || '';
 
       const coffeeToggle = document.getElementById('prof-coffee-toggle');
       coffeeToggle.checked = Boolean(currentUserProfile?.openToCoffeeChat);
@@ -880,10 +1416,8 @@
 
     window.toggleCoffeeUrlField = () => {
       const isChecked = document.getElementById('prof-coffee-toggle').checked;
-      const wrapper = document.getElementById('coffee-url-wrapper');
-      const urlInput = document.getElementById('prof-coffee-url');
-      wrapper.classList.toggle('hidden', !isChecked);
-      urlInput.required = isChecked;
+      document.getElementById('coffee-url-wrapper').classList.toggle('hidden', !isChecked);
+      document.getElementById('prof-coffee-url').required = isChecked;
     };
 
     window.handleSaveProfile = async (e) => {
@@ -892,7 +1426,6 @@
 
       const saveBtn = document.getElementById('profile-save-btn');
       saveBtn.disabled = true;
-      saveBtn.textContent = "Saving...";
 
       const openToCoffee = document.getElementById('prof-coffee-toggle').checked;
       const profilePayload = {
@@ -900,28 +1433,33 @@
         email: currentUser.email.toLowerCase(),
         name: document.getElementById('prof-name').value.trim(),
         cohortYear: document.getElementById('prof-cohort').value.trim(),
+        isEnrolledStudent: document.getElementById('prof-is-student').checked,
         city: document.getElementById('prof-city').value.trim(),
         organizationRole: document.getElementById('prof-org').value.trim(),
         contactAddress: document.getElementById('prof-contact').value.trim(),
-        photoUrl: document.getElementById('prof-photo').value.trim(),
+        major: document.getElementById('prof-major').value,
         bio: document.getElementById('prof-bio').value.trim(),
+        internships: document.getElementById('prof-internships').value.trim(),
+        clubActivities: document.getElementById('prof-clubs').value.trim(),
+        extracurricularActivities: document.getElementById('prof-extracurricular').value.trim(),
+        partTimeJobs: document.getElementById('prof-parttime').value.trim(),
+        websiteUrl: document.getElementById('prof-url').value.trim(),
+        photoUrl: document.getElementById('prof-photo').value.trim(),
         openToCoffeeChat: openToCoffee,
         coffeeChatUrl: openToCoffee ? document.getElementById('prof-coffee-url').value.trim() : "",
         updatedAt: serverTimestamp()
       };
 
       try {
-        // Strictly writes ONLY to the logged-in user's own UID document in "profiles"
         await setDoc(doc(db, "profiles", currentUser.uid), profilePayload, { merge: true });
         closeProfileModal();
-        showToast("Your directory profile has been updated.");
+        showToast(currentLang === 'ja' ? "プロフィールを更新しました。" : "Profile saved successfully.");
         await loadProfiles();
       } catch (error) {
         console.error("Error saving profile:", error);
         showToast("Failed to save profile: " + error.message, true);
       } finally {
         saveBtn.disabled = false;
-        saveBtn.textContent = "Save Profile";
       }
     };
 
@@ -933,22 +1471,18 @@
         const q = query(collection(db, "events"), orderBy("date", "asc"));
         const snapshot = await getDocs(q);
         allEvents = [];
-
-        snapshot.forEach((docSnap) => {
-          allEvents.push({ id: docSnap.id, ...docSnap.data() });
-        });
-
+        snapshot.forEach((docSnap) => allEvents.push({ id: docSnap.id, ...docSnap.data() }));
         document.getElementById('events-count-badge').textContent = allEvents.length;
         renderEventsList();
       } catch (error) {
         console.error("Error loading events:", error);
-        showToast("Could not load events board.", true);
       }
     }
 
     function renderEventsList() {
       const listEl = document.getElementById('events-list');
       const emptyEl = document.getElementById('events-empty');
+      const dict = i18n[currentLang];
 
       if (allEvents.length === 0) {
         listEl.innerHTML = '';
@@ -959,49 +1493,26 @@
       emptyEl.classList.add('hidden');
       listEl.innerHTML = allEvents.map(evt => {
         const isOnline = evt.format === 'Online';
-        const badgeClass = isOnline
-          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-          : 'bg-amber-50 text-amber-800 border-amber-200';
-
-        const formattedDate = formatEventDate(evt.date);
+        const badgeClass = isOnline ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-purple-50 text-brand-900 border-purple-200';
         const canDelete = currentUser && evt.createdByUid === currentUser.uid;
 
         return `
-          <article class="bg-white rounded-lg border border-slate-200 shadow-sm p-6 hover:border-slate-300 transition">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex items-center space-x-2.5">
+          <article class="bg-white rounded-lg border border-purple-100 shadow-xs p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center space-x-2">
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold border ${badgeClass}">
                   ${escapeHtml(evt.format || 'Event')}
                 </span>
-                <span class="text-xs font-semibold text-brand-800">
-                  ${escapeHtml(formattedDate)}
-                </span>
+                <span class="text-xs font-semibold text-brand-800">${escapeHtml(formatEventDate(evt.date))}</span>
               </div>
-              ${canDelete ? `
-                <button onclick="handleDeleteEvent('${evt.id}')" class="text-xs text-slate-400 hover:text-red-600 transition">
-                  Delete
-                </button>
-              ` : ''}
+              ${canDelete ? `<button onclick="handleDeleteEvent('${evt.id}')" class="text-xs text-slate-400 hover:text-red-600">Delete</button>` : ''}
             </div>
-
-            <h3 class="font-serif text-lg font-bold text-slate-900 mb-2">
-              ${escapeHtml(evt.title)}
-            </h3>
-
-            <p class="text-sm text-slate-600 leading-relaxed mb-4 whitespace-pre-line">
-              ${escapeHtml(evt.description)}
-            </p>
-
+            <h3 class="font-serif text-lg font-bold text-slate-900 mb-2">${escapeHtml(evt.title)}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4 whitespace-pre-line">${escapeHtml(evt.description)}</p>
             <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <span class="text-xs text-slate-500">
-                Posted by <strong class="text-slate-700">${escapeHtml(evt.authorName || 'Alumni Member')}</strong>
-              </span>
-
-              <a href="${escapeHtml(evt.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-1.5 rounded-md text-xs font-semibold text-brand-900 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition">
-                ${isOnline ? 'Join / Register Online' : 'Event Details & RSVP'}
-                <svg class="w-3.5 h-3.5 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
+              <span class="text-xs text-slate-500">${dict.postedBy} <strong class="text-slate-700">${escapeHtml(evt.authorName || '')}</strong></span>
+              <a href="${escapeHtml(evt.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-1.5 rounded-md text-xs font-semibold text-brand-900 bg-brand-50 hover:bg-brand-100 border border-purple-200 transition">
+                ${isOnline ? dict.joinOnlineBtn : dict.eventDetailsBtn} &nearr;
               </a>
             </div>
           </article>
@@ -1013,61 +1524,155 @@
       e.preventDefault();
       if (!currentUser || !isVerifiedAlumni) return;
 
-      const submitBtn = document.getElementById('event-submit-btn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Publishing...";
-
-      const newEvent = {
-        title: document.getElementById('event-title').value.trim(),
-        date: document.getElementById('event-date').value,
-        format: document.getElementById('event-format').value,
-        link: document.getElementById('event-link').value.trim(),
-        description: document.getElementById('event-desc').value.trim(),
-        authorName: currentUserProfile?.name || currentUser.displayName || currentUser.email,
-        createdByUid: currentUser.uid,
-        createdAt: serverTimestamp()
-      };
+      const btn = document.getElementById('event-submit-btn');
+      btn.disabled = true;
 
       try {
-        await addDoc(collection(db, "events"), newEvent);
+        await addDoc(collection(db, "events"), {
+          title: document.getElementById('event-title').value.trim(),
+          date: document.getElementById('event-date').value,
+          format: document.getElementById('event-format').value,
+          link: document.getElementById('event-link').value.trim(),
+          description: document.getElementById('event-desc').value.trim(),
+          authorName: currentUserProfile?.name || currentUser.displayName || currentUser.email,
+          createdByUid: currentUser.uid,
+          createdAt: serverTimestamp()
+        });
         document.getElementById('event-form').reset();
-        showToast("Event published to the alumni board.");
+        showToast(currentLang === 'ja' ? "イベントを公開しました。" : "Event published.");
         await loadEvents();
       } catch (error) {
-        console.error("Error creating event:", error);
-        showToast("Failed to publish event: " + error.message, true);
+        showToast("Error: " + error.message, true);
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Publish Event to Board";
+        btn.disabled = false;
       }
     };
 
-    window.handleDeleteEvent = async (eventId) => {
-      if (!confirm("Remove this event from the board?")) return;
+    window.handleDeleteEvent = async (id) => {
+      if (!confirm(currentLang === 'ja' ? "このイベントを削除しますか？" : "Remove this event?")) return;
+      await deleteDoc(doc(db, "events", id));
+      await loadEvents();
+    };
+
+    // -----------------------------------------------------------------------
+    // PROJECT OPEN-CALL ("projects" collection)
+    // -----------------------------------------------------------------------
+    window.toggleProjectCityField = () => {
+      const locType = document.getElementById('proj-location-type').value;
+      const isInPerson = locType === 'In-Person';
+      document.getElementById('proj-city-wrapper').classList.toggle('hidden', !isInPerson);
+      document.getElementById('proj-city').required = isInPerson;
+    };
+
+    async function loadProjects() {
       try {
-        await deleteDoc(doc(db, "events", eventId));
-        showToast("Event removed.");
-        await loadEvents();
+        const q = query(collection(db, "projects"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+        allProjects = [];
+        snapshot.forEach((docSnap) => allProjects.push({ id: docSnap.id, ...docSnap.data() }));
+        document.getElementById('projects-count-badge').textContent = allProjects.length;
+        renderProjectsList();
       } catch (error) {
-        console.error("Error deleting event:", error);
-        showToast("Could not delete event.", true);
+        console.error("Error loading projects:", error);
       }
+    }
+
+    function renderProjectsList() {
+      const listEl = document.getElementById('projects-list');
+      const emptyEl = document.getElementById('projects-empty');
+      const dict = i18n[currentLang];
+
+      if (allProjects.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = allProjects.map(proj => {
+        const isInPerson = proj.locationType === 'In-Person';
+        const locationDisplay = isInPerson && proj.city
+          ? `${currentLang === 'ja' ? '対面' : 'In-Person'} (${escapeHtml(proj.city)})`
+          : (currentLang === 'ja' ? 'オンライン' : 'Online');
+
+        const canDelete = currentUser && proj.createdByUid === currentUser.uid;
+
+        return `
+          <article class="bg-white rounded-lg border border-purple-100 border-l-4 border-l-brand-900 shadow-xs p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-brand-50 text-brand-900 border border-purple-200">
+                  📍 ${locationDisplay}
+                </span>
+                <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded">
+                  🗓 ${escapeHtml(proj.duration || '')}
+                </span>
+              </div>
+              ${canDelete ? `<button onclick="handleDeleteProject('${proj.id}')" class="text-xs text-slate-400 hover:text-red-600">Delete</button>` : ''}
+            </div>
+
+            <h3 class="font-serif text-lg font-bold text-slate-900 mb-2">${escapeHtml(proj.title)}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4 whitespace-pre-line">${escapeHtml(proj.description)}</p>
+
+            <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <span class="text-xs text-slate-500">${dict.postedBy} <strong class="text-slate-700">${escapeHtml(proj.authorName || '')}</strong></span>
+              <a href="${escapeHtml(proj.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-1.5 rounded-md text-xs font-semibold text-white bg-brand-900 hover:bg-brand-800 transition">
+                ${dict.visitProjectBtn} &nearr;
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.handleCreateProject = async (e) => {
+      e.preventDefault();
+      if (!currentUser || !isVerifiedAlumni) return;
+
+      const btn = document.getElementById('project-submit-btn');
+      btn.disabled = true;
+
+      const locType = document.getElementById('proj-location-type').value;
+      const cityVal = locType === 'In-Person' ? document.getElementById('proj-city').value.trim() : '';
+
+      try {
+        await addDoc(collection(db, "projects"), {
+          title: document.getElementById('proj-title').value.trim(),
+          duration: document.getElementById('proj-duration').value.trim(),
+          locationType: locType,
+          city: cityVal,
+          description: document.getElementById('proj-desc').value.trim(),
+          link: document.getElementById('proj-link').value.trim(),
+          authorName: currentUserProfile?.name || currentUser.displayName || currentUser.email,
+          createdByUid: currentUser.uid,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById('project-form').reset();
+        toggleProjectCityField();
+        showToast(currentLang === 'ja' ? "プロジェクト公募を投稿しました。" : "Project Open-Call published.");
+        await loadProjects();
+      } catch (error) {
+        showToast("Error: " + error.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.handleDeleteProject = async (id) => {
+      if (!confirm(currentLang === 'ja' ? "このプロジェクト公募を削除しますか？" : "Remove this project open-call?")) return;
+      await deleteDoc(doc(db, "projects", id));
+      await loadProjects();
     };
 
     // -----------------------------------------------------------------------
     // UTILITY HELPERS
     // -----------------------------------------------------------------------
     function formatEventDate(isoString) {
-      if (!isoString) return 'Date TBA';
+      if (!isoString) return 'TBA';
       try {
         const dt = new Date(isoString);
-        return dt.toLocaleString('en-US', {
-          weekday: 'short',
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
+        return dt.toLocaleString(currentLang === 'ja' ? 'ja-JP' : 'en-US', {
+          year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
         });
       } catch {
         return isoString;
@@ -1088,18 +1693,13 @@
     function showToast(msg, isError = false) {
       const toast = document.getElementById('toast');
       const inner = document.getElementById('toast-inner');
-      const msgEl = document.getElementById('toast-message');
-
-      msgEl.textContent = msg;
+      document.getElementById('toast-message').textContent = msg;
       inner.className = isError
         ? "bg-red-700 text-white px-4 py-3 rounded-md shadow-lg text-sm font-medium flex items-center space-x-2"
         : "bg-brand-900 text-white px-4 py-3 rounded-md shadow-lg text-sm font-medium flex items-center space-x-2";
-
       toast.classList.remove('hidden');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 4000);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 4000);
     }
   </script>
 </body>
